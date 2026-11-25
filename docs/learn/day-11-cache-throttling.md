@@ -148,7 +148,7 @@ Why set the class globally instead of only on `LoginView`? Password reset and th
 |---|---|---|
 | Does a correct login count too? | Yes, every try counts | Simple, and no human logs in 5 times a minute |
 | 20 people in one office share one public IP | They share the 5 tries | Fine for small teams. Per-account lockout comes later (8.4, Day 236) |
-| ⚠️ Behind nginx or a load balancer | Every request seems to come from the proxy's IP, so **everyone shares one bucket** | In production (Day 105+) we set DRF's `NUM_PROXIES`, so it reads the real IP from `X-Forwarded-For` |
+| ⚠️ `X-Forwarded-For` header (**corrected on Day 14**) | With `NUM_PROXIES` unset, DRF uses the **whole** `X-Forwarded-For` header as the client's identity, and the client controls that header. A script that sends a different value on every try gets a new bucket each time, so the limit never triggers. (This note first said "everyone shares the proxy's IP"; that was wrong.) | Fix: `NUM_PROXIES: 0` now (DRF then uses only `REMOTE_ADDR`), and the real proxy count in production. Found by the security-auditor trial run, which proved it by calling the throttle 7 times with rotating headers |
 
 ### 🧪 Try it yourself
 

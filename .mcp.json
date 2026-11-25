@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "${HOME}/.nvm/versions/node/v20.20.2/bin/npx",
+      "args": ["-y", "@upstash/context7-mcp@4.8.0"],
+      "env": {
+        "PATH": "${HOME}/.nvm/versions/node/v20.20.2/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    },
+    "playwright": {
+      "command": "${HOME}/.nvm/versions/node/v20.20.2/bin/npx",
+      "args": ["-y", "@playwright/mcp@0.0.86", "--headless", "--isolated"],
+      "env": {
+        "PATH": "${HOME}/.nvm/versions/node/v20.20.2/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    }
+  }
+}

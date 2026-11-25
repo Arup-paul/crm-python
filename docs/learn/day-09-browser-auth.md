@@ -63,7 +63,7 @@ REFRESH_COOKIE = {  # passed straight to response.set_cookie()
 | `path` | The browser sends it **only** to `/api/v1/auth/...` | It doesn't travel with every leads or deals request, so fewer chances to leak |
 | `httponly` | `document.cookie` can't see it | The main idea of today: XSS can't steal it |
 | `secure` | Sent only over HTTPS | On in production. Off on our laptop, because `localhost` is plain `http` |
-| `samesite` | `Lax`: another website's POST won't carry the cookie | Stops CSRF: an evil site can't make your browser call `/refresh/` or `/logout/` |
+| `samesite` | `Lax`: another website's POST won't carry the cookie | Blocks most CSRF. (**Corrected on Day 14:** the request from the other site still *runs*; it just arrives without the cookie. Same-site origins, such as another port on localhost, do carry it. The extra defence is to accept only JSON bodies, because a cross-site form can't send JSON without a CORS preflight.) |
 
 💡 The dict's keys have the same names as `set_cookie()`'s arguments, so the view just writes `**settings.REFRESH_COOKIE`.
 

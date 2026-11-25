@@ -63,3 +63,8 @@
 - `docs/prd.md` gives the MVP 12 requirement ids (PRD-00 … PRD-11) and non-goals; `docs/backlog.md` is the order of work, one row = one OpenSpec change = one day.
 - "Our day" (this repo) and "TASK-PLAN day" (the detailed plan) are different numbers after Day 11; one change covers about 2–3 TASK-PLAN days.
 - TypeScript from the start, Phase 6 removed. Removing it left `v0.2.0` references in Phase 7: after deleting something, search for everything that pointed at it.
+
+## Day 14 — Review agents, MCP servers & permissions
+- 5 read-only review agents in `.claude/agents/` (spec-reviewer, django-drf-expert, react-ts-expert, security-auditor, tutor): own empty context, `tools:` allowlist without Write/Edit, one shared findings format.
+- `.mcp.json`: Context7 (current docs) + Playwright (browser QA), pinned versions, run with Node 20's `npx`. MCP = JSON-RPC over stdin/stdout; agents and MCP load only at session start.
+- `.claude/settings.json`: deny `.env`, ask before commit/push and spec edits, allow the gate commands. OpenSpec is now a standalone binary with `verify`, `new`, `continue` enabled.

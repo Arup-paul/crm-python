@@ -13,7 +13,7 @@ Django: the agent builds, the developer directs and reviews. Understanding matte
 | Make / apply migrations | `docker compose exec web python manage.py makemigrations <app>` / `migrate` |
 | Django checks | `docker compose exec web python manage.py check` |
 | Shell | `docker compose exec web python manage.py shell` |
-| OpenSpec (Node 20) | `source ~/.nvm/nvm.sh && nvm use >/dev/null && openspec <cmd>` |
+| OpenSpec (standalone binary in `~/.local/bin`, no Node needed) | `openspec <cmd>` |
 
 `.env` changes need `docker compose up -d` (not `restart`).
 
@@ -83,3 +83,6 @@ the idiomatic way, the shortcut, and why.
 | `docs/backlog.md` | Execution order: OpenSpec changes, mapped to `CRM-TASK-PLAN.md` days |
 | `CRM-TASK-PLAN.md` | Detailed day-by-day reference (large: read only the section you need) |
 | `docs/learn/` | Day notes and `skills-map.md` for the developer |
+| `.claude/agents/` | Read-only reviewers: `spec-reviewer`, `django-drf-expert`, `react-ts-expert`, `security-auditor`, `tutor` |
+| `.mcp.json` | MCP servers: Context7 (current library docs; use it instead of memory for API details), Playwright (browser QA) |
+| `.claude/settings.json` | Shared permissions (allow / ask / deny); personal ones go in the git-ignored `settings.local.json` |
