@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-12
+- **Note (2026-11-25):** "Day N" below means a day in `CRM-TASK-PLAN.md`; the working days are in `docs/backlog.md`. The decision is unchanged.
 
 ## Context
 

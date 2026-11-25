@@ -3,6 +3,8 @@
 Every entity in the CRM, its fields, and how the entities connect.
 The design choices marked "ADR" are written up properly on Day 4 in `docs/decisions/`.
 
+> "Day N" in this file means a day in [CRM-TASK-PLAN.md](../CRM-TASK-PLAN.md), not a working day in this repo; the working days are in [backlog.md](backlog.md).
+
 ## Base fields
 
 Every model except `User` and the two history tables gets these from the `core` app (Day 6).

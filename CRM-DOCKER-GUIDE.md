@@ -1,6 +1,6 @@
 # CRM — Docker Guide (Install, Setup, Daily Run)
 
-Everything in this project runs in Docker containers: PostgreSQL and Redis (from Day 1), Django (Day 2), the React dev server (Day 12), Celery (Day 68) and Mailpit (Day 69). Apart from Docker and Git, nothing needs to be installed on your machine. Day numbers refer to [CRM-TASK-PLAN.md](CRM-TASK-PLAN.md).
+Everything in this project runs in Docker containers: PostgreSQL and Redis (from Day 1), Django (Day 2), the React dev server (Day 12), Celery (Day 68) and Mailpit (Day 69). Apart from Docker and Git, nothing needs to be installed on your machine. Day numbers refer to [CRM-TASK-PLAN.md](CRM-TASK-PLAN.md) (TASK-PLAN days; the real working days are in [docs/backlog.md](docs/backlog.md)).
 
 **How to use this guide**
 
@@ -408,12 +408,12 @@ services:
 
 One image, three containers, three different commands. The worker can never run different code from the web server, which the roadmap calls out as a real source of bugs.
 
-**Day 12: React dev server.** Create the Vite project with a throwaway Node container, so Node isn't needed on your machine:
+**Day 12 (the `add-frontend-scaffold` change in `docs/backlog.md`): React dev server, in TypeScript.** Create the Vite project with a throwaway Node container, so Node isn't needed on your machine:
 
 ```bash
 docker run --rm -it -u $(id -u):$(id -g) -e npm_config_cache=/tmp/.npm \
   -v "$PWD":/work -w /work node:24-alpine \
-  npm create vite@latest frontend -- --template react
+  npm create vite@latest frontend -- --template react-ts
 ```
 
 `frontend/Dockerfile` (the `dev` stage now; a `prod` stage is added on Day 109):
@@ -450,7 +450,7 @@ volumes:
   frontend_node_modules:
 ```
 
-In `frontend/vite.config.js`, the `/api` proxy target is **`http://web:8000`**, not `localhost:8000`. The proxy runs inside the frontend container, where `localhost` is the frontend container itself.
+In `frontend/vite.config.ts`, the `/api` proxy target is **`http://web:8000`**, not `localhost:8000`. The proxy runs inside the frontend container, where `localhost` is the frontend container itself.
 
 ---
 
@@ -603,7 +603,7 @@ docker compose exec -T db pg_restore -U crm_user -d crm_db --clean --if-exists <
 | Celery still runs old code | Celery doesn't reload on its own | `docker compose restart worker beat` |
 | A scheduled task never runs | `beat` isn't running (the worker runs tasks, beat schedules them) | `docker compose ps`, then `docker compose logs beat` |
 | React page doesn't load on :5173 | Vite is listening only on the container's `localhost` | `--host 0.0.0.0` (already in the Dockerfile's `CMD`) |
-| Vite `/api` proxy error `ECONNREFUSED` | The proxy target is `localhost:8000` | Use `http://web:8000` in `vite.config.js` |
+| Vite `/api` proxy error `ECONNREFUSED` | The proxy target is `localhost:8000` | Use `http://web:8000` in `vite.config.ts` |
 | VS Code: "Import 'django' could not be resolved" | Packages are inside the image, not on your machine | Install the **Dev Containers** extension, then use "Attach to Running Container" on `web` |
 | Disk is full | Old images and build cache | Part 9 |
 

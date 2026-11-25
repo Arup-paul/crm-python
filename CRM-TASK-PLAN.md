@@ -1,8 +1,14 @@
 # CRM Project — Day-by-Day Task Plan
 
+> **Status (updated 2026-11-25): this file is the detailed reference, not the execution order.**
+> - **What to build next** is in [docs/backlog.md](docs/backlog.md). Each row there is one OpenSpec change, which covers about 2–3 of the days below.
+> - **How a change is built** (spec gate → build → quality gate → expert gate → learn) is in [CLAUDE.md](CLAUDE.md). The product scope is in [docs/prd.md](docs/prd.md).
+> - **"Day N" in this file is a TASK-PLAN day**, sized for typing the code by hand. Real working days ("our days") are in the backlog. Days 1–11 are the same in both.
+> - **TypeScript is used from the start** (Phase 2). Phase 6 is removed; its topics moved into Phase 2 and Slice 1.
+
 **Based on:** [CRM-PROJECT-ROADMAP.md](CRM-PROJECT-ROADMAP.md) and [CRM-DAILY-BREAKDOWN.md](CRM-DAILY-BREAKDOWN.md). The roadmap's goals and architecture are kept, but the work is reorganized **feature by feature**: first a foundation, then each feature is built end to end (model → service → API → tests → UI). Every day is sized for **2–3 hours**. Work on the real project starts on Day 1, and each day's **Learn** line names the concepts that day's tasks teach.
 
-**Stack:** Docker + Docker Compose · Python 3.12 · Django 5.2 LTS · DRF · PostgreSQL 17 · Redis 7 · Celery | React (Vite, JavaScript first, TypeScript in Phase 6) · Tailwind CSS + shadcn/ui · TanStack Query (server state) · Zustand (client state) · React Router · react-hook-form + zod · @dnd-kit
+**Stack:** Docker + Docker Compose · Python 3.12 · Django 5.2 LTS · DRF · PostgreSQL 17 · Redis 7 · Celery | React (Vite, TypeScript strict from the start) · Tailwind CSS + shadcn/ui · TanStack Query (server state) · Zustand (client state) · React Router · react-hook-form + zod · @dnd-kit
 
 **Docker setup and daily commands:** [CRM-DOCKER-GUIDE.md](CRM-DOCKER-GUIDE.md)
 
@@ -20,12 +26,15 @@
 | 6 | The dataclass prototype is replaced by a domain map (fields + ER diagram, Day 3) | Same design thinking, less throwaway code |
 | 7 | UI built with **Tailwind + shadcn/ui** | Your choice. The roadmap left styling optional, but your UI/UX requirements need a real design system. |
 | 8 | **Admin panel inside the React app** (users, roles, stages, lost reasons, tags, settings); Django admin stays a developer tool | Your choice. Real SaaS products give admins one consistent UI. |
-| 9 | Frontend in JavaScript first; TypeScript in Phase 6 | Your choice: one new thing at a time. The cost is some rework in Phase 6. |
+| 9 | ~~Frontend in JavaScript first; TypeScript in Phase 6~~ → **TypeScript (strict) from the start** (changed 2026-11-25) | Your choice. The agent now writes the code and you review it, so learning TypeScript alongside React costs no typing time, and the Phase 6 rework disappears. |
 | 10 | State: React Query + Zustand; toasts through Sonner | Your choice. Zustand avoids Context re-render problems as the app grows. |
 | 11 | Refresh token in an httpOnly cookie, not localStorage | Any XSS bug can steal a token from localStorage |
 | 12 | No CORS package: Vite proxy in dev, nginx on one origin in prod | One less dependency |
 | 13 | Plain pytest fixture functions instead of factory_boy | The roadmap's package table marks it as avoidable |
 | 14 | **Added:** Redis caching for reports, a performance week (EXPLAIN, indexes, trigram search), Mailpit for emails, structured logging, production backups | From your requirements: caching, database optimization, production-ready deployment |
+| 15 | **Spec-driven development with OpenSpec** (2026-11-25): every feature is a small OpenSpec change that passes four gates: spec review, quality checks, expert review agents, learning notes | Your choice. The agent builds; you direct and review. Small specs keep each change easy to review, so you still understand all of the code. |
+| 16 | Basic CI (lint, types, tests) moves from 7.1 to the setup days (our Day 16) | The quality gate needs it from the first feature. 7.1 keeps the security scans and the release pipeline. |
+| 17 | Estimates compressed: one OpenSpec change covers about 2–3 days of this plan | The days here are sized for typing the code by hand. The current milestones are in `docs/backlog.md`. |
 
 ## Target repo layout
 
@@ -63,11 +72,16 @@ crm-python/
 
 ## How a day works (2–3 hours)
 
-1. **20–30 min:** the day's key decisions are explained (why this design), then read up on the **Learn** concepts
-2. **90–120 min:** build the tasks
-3. **15–20 min:** run the tests, `git commit`, and write in `docs/learning-log.md`
+One working day = one OpenSpec change = one row in [docs/backlog.md](docs/backlog.md). The full rules are in [CLAUDE.md](CLAUDE.md).
 
-**Rules:** don't start a new day until its **Done when** line is true. Each slice ends with a review against the slice checklist. It's fine if a day runs long; don't skip days.
+1. **Propose (agent):** a proposal, design, spec and task list, built from the days of this plan that the backlog row names. A day's checkboxes become tasks, its **Done when** line becomes spec scenarios, and its **Learn** line goes into the design's "Concepts" section.
+2. **① Spec gate (you, 15–20 min):** `openspec validate --strict` and the spec-reviewer agent run first. Then you read the spec and push back. This is the tech-lead moment.
+3. **Apply (agent):** builds one task at a time, and explains each file's blocks and the concept behind them before writing it.
+4. **② Quality gate and ③ expert gate (automatic):** tests, lint and type checks; then the review agents (Django/DRF, React/TS, security) check the diff in parallel. You see what they found and what was fixed. `openspec verify` then checks the code against the spec, and the change is archived.
+5. **④ Learn (you, 20–30 min):** read the day note in `docs/learn/` (with "Expert lens" and "Python inside Django"), try its commands, and look at `docs/learn/skills-map.md`.
+6. **Commit** when you say so: `day N: <topic>`.
+
+**Rules:** a change isn't done until every scenario in its spec has a passing test. Each slice ends with a review against the slice checklist. Once per slice you write one proposal yourself, as practice. If a change runs long, split it; don't skip steps.
 
 ## Overview
 
@@ -83,10 +97,12 @@ crm-python/
 | Slice 6 · Admin panel | 87–98 | 2.5 | Users, roles, stages and settings in React |
 | 4 · Performance & hardening | 99–104 | 1 | Indexes, fast search, security, logging |
 | 5 · Production | 105–114 | 2 | Production Docker stack, nginx, backups (`v0.1.0`) |
-| 6 · TypeScript | 115–122 | 1.5 | Typed frontend (`v0.2.0`) |
+| ~~6 · TypeScript~~ | ~~115–122~~ | — | **Removed (2026-11-25):** TypeScript is used from Phase 2, so there is nothing to migrate. Days 115–122 stay unused, so later phases keep their numbers. |
 | 7–19 · Features & releases | 123–805 | ~137 | v1.0 CodeCanyon launch (Day 221) → v2.0 hosted SaaS (see "Phase 7 onward" below) |
 
-**Core (Phase 1–6): 122 days, about 24 weeks at 5 days a week (roughly 6 months). With Phases 7–19: 805 days (roughly 3 years).**
+**As written (typing the code by hand):** the core (Phases 1–5) is 114 days, and with Phases 7–19 the plan runs to Day 805 (roughly 3 years).
+
+**As executed (spec-driven, about 2–3 of these days per change):** MVP `v0.1.0` ≈ our Day 70, v1.0 ≈ our Day 115, v2.0 ≈ our Day 375. These are estimates; the current numbers are in [docs/backlog.md](docs/backlog.md).
 
 ---
 
@@ -222,15 +238,17 @@ crm-python/
 
 ## Phase 2 — Frontend Foundation (Day 12–23)
 
+> TypeScript from the start: every source file below is `.ts` or `.tsx`, and `tsc --noEmit` must pass on every day.
+
 **Day 12 — React (Vite) in a container**
-- Learn: Node images, `node_modules` in a named volume, the Vite dev server in Docker, the dev proxy
-- [ ] Create the Vite project (JavaScript template) with a throwaway Node container; `frontend/Dockerfile` dev stage; a `frontend` service in compose (Guide 3.9)
-- [ ] Vite proxy `/api` → `http://web:8000`; ESLint + Prettier
+- Learn: Node images, `node_modules` in a named volume, the Vite dev server in Docker, the dev proxy; TypeScript basics: `tsconfig` with `"strict": true`, `interface` vs `type`, structural typing
+- [ ] Create the Vite project (`react-ts` template, `"strict": true`) with a throwaway Node container; `frontend/Dockerfile` dev stage; a `frontend` service in compose (Guide 3.9)
+- [ ] Vite proxy `/api` → `http://web:8000` (in `vite.config.ts`); ESLint (typescript-eslint) + Prettier; a `typecheck` script that runs `tsc --noEmit`
 - **Done when:** http://localhost:5173 shows the result of `/api/health/`, and editing a component hot-reloads
 
 **Day 13 — Tailwind CSS, shadcn/ui & design tokens**
 - Learn: utility-first CSS, mobile-first breakpoints, design tokens as CSS variables, how shadcn/ui copies components into your repo, Radix accessibility primitives
-- [ ] Tailwind with the Vite plugin; the `@/` path alias; `shadcn init` for JavaScript (`"tsx": false`)
+- [ ] Tailwind with the Vite plugin; the `@/` path alias; `shadcn init` for TypeScript (`"tsx": true`)
 - [ ] Tokens: colors (background, foreground, primary, muted, destructive, success, warning), radius, font (Inter), light + dark themes
 - [ ] Add Button, Input, Label, Card, Badge, Separator, plus a dev-only `/ui-kit` page that shows them
 - **Done when:** the UI kit page looks right in both light and dark mode
@@ -242,19 +260,19 @@ crm-python/
 - **Done when:** the shell works at 375, 768, 1280 and 1920 px (browser device toolbar)
 
 **Day 15 — Zustand UI store**
-- Learn: `create`, selectors, `persist` (only for preferences), devtools middleware
+- Learn: `create`, selectors, `persist` (only for preferences), devtools middleware; typing a store (state and actions in one `type`)
 - [ ] `useUiStore`: `sidebarCollapsed` and `theme` (persisted), `mobileNavOpen`, `activeModal`
 - [ ] Components select only the slice they need
 - **Done when:** sidebar and theme survive a reload, and React DevTools shows only the right components re-rendering
 
 **Day 16 — API client**
-- Learn: a fetch wrapper, error normalization, `credentials: "include"`
-- [ ] `src/api/client.js`: JSON in and out, base path, access token from the auth store, an `ApiError` built from the ADR 005 error shape
-- **Done when:** every HTTP call in the app goes through this one file
+- Learn: a fetch wrapper, error normalization, `credentials: "include"`; generics (`request<T>()`), discriminated unions, `unknown` vs `any`, type guards
+- [ ] `src/api/client.ts`: a generic `request<T>()`, JSON in and out, base path, access token from the auth store, an `ApiError` class built from the ADR 005 error shape, and an `isApiError()` type guard
+- **Done when:** every HTTP call in the app goes through this one file, and error handling contains no `any`
 
 **Day 17 — Login page**
 - Learn: accessible forms (labels, `aria-invalid`, focus on the first error), tokens kept in memory
-- [ ] `useAuthStore`: `accessToken` (memory only) and `status` (`"checking"` / `"authenticated"` / `"anonymous"`)
+- [ ] `useAuthStore`: `accessToken` (memory only) and `status` (a union type: `"checking"` / `"authenticated"` / `"anonymous"`)
 - [ ] Login page: responsive layout, email + password (show/hide), inline errors, loading button, a friendly message on 429
 - **Done when:** login works, a wrong password shows an inline error, and the page looks good on a phone
 
@@ -268,7 +286,7 @@ crm-python/
 **Day 19 — React Query setup**
 - Learn: server state vs client state, `staleTime`, `retry`, query-key factories, Devtools
 - [ ] `QueryClientProvider` with defaults, plus React Query Devtools
-- [ ] `src/api/keys.js` with a key factory per domain; `useMe()` for `/auth/me/`
+- [ ] `src/api/keys.ts` with a typed (`as const`) key factory per domain; `useMe()` for `/auth/me/`
 - [ ] The user menu shows name and role from `useMe()`
 - **Done when:** the current user comes only from React Query, never from Zustand
 
@@ -279,13 +297,13 @@ crm-python/
 - **Done when:** the UI kit page shows loading, empty, error and success examples
 
 **Day 21 — Reusable DataTable**
-- Learn: component APIs driven by config (columns), responsive tables, server-side sorting and pagination
-- [ ] `DataTable`: a columns config, sortable headers, row click, loading rows; below `md` each row renders as a card
+- Learn: component APIs driven by config (columns), responsive tables, server-side sorting and pagination; generic components (`DataTable<T>`)
+- [ ] `DataTable<T>`: a typed columns config, sortable headers, row click, loading rows; below `md` each row renders as a card
 - [ ] `Pagination`: page numbers on desktop, previous/next on mobile, total count
 - **Done when:** the UI kit shows the table with fake data working at mobile and desktop widths
 
 **Day 22 — Forms foundation**
-- Learn: react-hook-form, zod schemas in JavaScript, shadcn `Form`, mapping server errors to fields
+- Learn: react-hook-form, zod schemas, form types from `z.infer` (no duplicated types), shadcn `Form`, mapping server errors to fields
 - [ ] `FormDialog`: a `Dialog` on desktop, a bottom `Drawer` on mobile
 - [ ] An `applyServerErrors(form, apiError)` helper
 - [ ] Profile page to edit your own name (a small `PATCH /auth/me/` on the backend)
@@ -295,7 +313,7 @@ crm-python/
 - Learn: Vitest, React Testing Library, running them in the container
 - [ ] Tests for the auth store, the API client's error normalization, and `EmptyState`
 - [ ] Walk through login and the shell with the keyboard only; run a Lighthouse accessibility check
-- **Done when:** `docker compose exec frontend npm test` is green and Lighthouse accessibility is ≥ 90 on the login page
+- **Done when:** `docker compose exec frontend npm test` is green, `npm run typecheck` passes with zero errors, and Lighthouse accessibility is ≥ 90 on the login page
 
 ---
 
@@ -323,10 +341,11 @@ crm-python/
 - **Done when:** serializer tests for create and validation pass
 
 **Day 27 — ViewSets, routes & Swagger**
-- Learn: `ModelViewSet`, `DefaultRouter`, `@action`, `drf-spectacular`
+- Learn: `ModelViewSet`, `DefaultRouter`, `@action`, `drf-spectacular`, `openapi-typescript`
 - [ ] Company and Contact ViewSets under `/api/v1/`; `get_queryset()` uses `visible_to`; writes call the services
 - [ ] DELETE archives; a `restore` action
 - [ ] `drf-spectacular` with Swagger UI at `/api/docs/`
+- [ ] Generate TypeScript types from the schema with `openapi-typescript` (an `npm run gen:api` script → `src/api/schema.d.ts`). Later days say "regenerate the API types": this is that command.
 - **Done when:** you can create, edit, archive and restore contacts from Swagger UI
 
 **Day 28 — Filtering, search, ordering & query counts**
@@ -781,43 +800,22 @@ crm-python/
 
 ---
 
-## Phase 6 — TypeScript Migration (Day 115–122)
+## Phase 6 — TypeScript Migration (Day 115–122): removed
 
-**Day 115 — TypeScript setup**
-- Learn: `interface` vs `type`, structural typing, `allowJs`
-- [ ] A `tsconfig` with `allowJs`; switch shadcn's `components.json` to `"tsx": true`; convert one small component
-- **Done when:** the app builds with JS and TS side by side
+**Removed on 2026-11-25.** The frontend is written in TypeScript (strict) from Phase 2, so there is nothing to migrate. Days 115–122 stay unused, so Phase 7 onward keep their day numbers. The `v0.2.0` tag is dropped: `v0.1.0` (Phase 5) is followed by `v1.0` (Phase 7).
 
-**Day 116 — API types from the backend**
-- Learn: generics, `openapi-typescript`
-- [ ] Generate types from the Swagger schema; a generic `apiClient`
-- **Done when:** API calls return typed data
+Where each topic went:
 
-**Day 117 — Unions & narrowing**
-- Learn: discriminated unions, `unknown` vs `any`, type guards
-- [ ] Type the auth status and request states; a type guard for `ApiError`
-- **Done when:** error handling contains no `any`
-
-**Day 118 — Stores & hooks**
-- [ ] Typed Zustand stores, query keys and hooks
-- **Done when:** every store and hook is a `.ts` file
-
-**Day 119 — Forms**
-- Learn: `z.infer`
-- [ ] Form types come from the zod schemas
-- **Done when:** there are no duplicated form types
-
-**Day 120 — Components**
-- [ ] A generic `DataTable<T>`; convert the remaining components, including the shadcn ones
-- **Done when:** no `.jsx` files are left
-
-**Day 121 — Strict mode**
-- [ ] `"strict": true` with zero errors; `tsc --noEmit` added to the test command
-- **Done when:** `tsc --noEmit` passes
-
-**Day 122 — v0.2.0**
-- [ ] Rebuild the production images, run the smoke test, tag `v0.2.0`
-- **Done when:** it's released
+| Was | Topic | Now learned on |
+|---|---|---|
+| Day 115 | `interface` vs `type`, structural typing, `tsconfig` | Day 12 |
+| Day 116 | Generics; API types generated from the schema (`openapi-typescript`) | Day 16 (generic client), Day 27 (generated types) |
+| Day 117 | Discriminated unions, `unknown` vs `any`, type guards | Days 16–17 |
+| Day 118 | Typed Zustand stores, query keys and hooks | Days 15, 17 and 19 |
+| Day 119 | `z.infer` for form types | Day 22 |
+| Day 120 | A generic `DataTable<T>` | Day 21 |
+| Day 121 | `"strict": true`; `tsc --noEmit` in the checks | Day 12 and Day 23 |
+| Day 122 | The `v0.2.0` release | Not needed |
 
 ---
 
@@ -1576,12 +1574,12 @@ These phases add the roadmap's Full Feature Set (#2–#24) plus 64 more features
 - [ ] `--dry-run`, one log file per run in `deploy/logs/`, and `shellcheck` in CI
 - **Done when:** `update.sh` upgrades a local production stack with one command, and `--dry-run` prints every step
 
-**Day 215 — Rehearse an upgrade from v0.2.0**
+**Day 215 — Rehearse an upgrade from v0.1.0**
 - Learn: upgrade paths across layout changes, measuring downtime from outside
-- [ ] Install `v0.2.0` on a fresh VPS (or a clean local production stack) with seed data, and back it up
+- [ ] Install `v0.1.0` on a fresh VPS (or a clean local production stack) with seed data, and back it up
 - [ ] Upgrade to the release candidate: the new compose files, volumes and blue-green layout come with the release (this first switch restarts briefly), `install_bootstrap` sees the existing admin and writes the lock (Day 202), then `update.sh`
 - [ ] Smoke test (every role, pipeline, quote PDF, Stripe test payment) and write the `curl` loop's failure count in the learning log
-- **Done when:** v0.2.0 upgrades to the release candidate with all data intact and the smoke test passing
+- **Done when:** v0.1.0 upgrades to the release candidate with all data intact and the smoke test passing
 
 **Day 216 — Forced-failure rollback & slice review**
 - Learn: failure injection, verifying after the switch, restore drills
@@ -1620,7 +1618,7 @@ These phases add the roadmap's Full Feature Set (#2–#24) plus 64 more features
 - Learn: release workflows triggered by tags, checksums, the Keep a Changelog format
 - [ ] A 2–3 minute demo video recorded on the demo server: log in as each role, drag a deal, quote → accept → paid invoice, rebrand in Settings
 - [ ] Extend 7.1's `release.yml` and `scripts/build_package.sh`: the built MkDocs `documentation/` goes into the zip next to the compose files, `deploy/`, license files and `CHANGELOG.md`; `export-ignore` keeps `license-server/` out; add a SHA-256 checksum and attach both to a GitHub Release
-- [ ] `CHANGELOG.md` in Keep a Changelog format, starting at v1.0.0 with everything since `v0.2.0` under Added / Changed / Security
+- [ ] `CHANGELOG.md` in Keep a Changelog format, starting at v1.0.0 with everything since `v0.1.0` under Added / Changed / Security
 - [ ] Support channel: a support email or help-desk page, response times, what Envato item support covers, a bug-report template asking for version and logs
 - **Done when:** a release-candidate tag produces a downloadable zip in CI, and the support details are in the docs
 
@@ -5210,7 +5208,7 @@ These phases add the roadmap's Full Feature Set (#2–#24) plus 64 more features
 
 ### 16.4 — Gmail & Outlook Sidebar Extension (Day 686–693)
 
-**Builds on:** 7.7 (API keys and scopes), 10.1 (logged emails), 7.5 (access_control), Phase 6 (generated API types)
+**Builds on:** 7.7 (API keys and scopes), 10.1 (logged emails), 7.5 (access_control), Slice 1 Day 27 (generated API types)
 
 **Day 686 — Extension design & token exchange**
 - Learn: Manifest V3 building blocks (service worker, content scripts, side panel), why the extension can't use the CRM's cookies, PKCE with `chrome.identity.launchWebAuthFlow`

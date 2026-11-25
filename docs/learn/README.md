@@ -16,6 +16,10 @@ Read a day's notes again before starting the next day — each day builds on the
 | 9 | Auth for a browser app (refresh cookie) | [day-09-browser-auth.md](day-09-browser-auth.md) |
 | 10 | Test setup + auth tests (pytest) | [day-10-tests.md](day-10-tests.md) |
 | 11 | Redis cache & login throttling | [day-11-cache-throttling.md](day-11-cache-throttling.md) |
+| 12 | OpenSpec setup & rules for the agent | [day-12-openspec-setup.md](day-12-openspec-setup.md) |
+| 13 | PRD, backlog & updating the old plans | [day-13-prd-backlog.md](day-13-prd-backlog.md) |
+
+**What's next:** [backlog.md](../backlog.md) · **Product scope:** [prd.md](../prd.md)
 
 **Other docs:** [learning-log.md](../learning-log.md) (2–3 lines a day) · [domain.md](../domain.md) · [architecture.md](../architecture.md) · [decisions/](../decisions/) · [Docker guide](../../CRM-DOCKER-GUIDE.md) · [Task plan](../../CRM-TASK-PLAN.md)
 

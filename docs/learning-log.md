@@ -53,3 +53,13 @@
 - `CACHES` → Redis DB 1 (`REDIS_CACHE_URL`); DB 0 stays for Celery, so `cache.clear()` (`FLUSHDB`) can't drop queued jobs. `.env` changes need `up -d`, not `restart`.
 - `ScopedRateThrottle` set globally; `LoginView.throttle_scope = "login"` at `5/min` per IP. The 6th try → 429 `throttled` + `Retry-After`, keys visible as `:1:throttle_login_<ip>` in `redis-cli -n 1`.
 - The throttle polluted the tests (counts survived in Redis, outside the DB rollback). An `autouse` `isolated_cache` fixture gives each test an empty LocMemCache: 11 passed, every run.
+
+## Day 12 — OpenSpec setup & rules for the agent
+- The project is now spec-driven: OpenSpec 2.2 (`openspec/specs` = what is true now, `openspec/changes` = proposed work), 7 skills, and `CLAUDE.md` with the rule "no feature code without an approved change".
+- `.nvmrc` pins Node 20.20.2 for this project only; the machine's default (v14) is too old for OpenSpec and stays as it is.
+- An unquoted `: ` in a YAML list item made OpenSpec silently ignore the task rules. Always run a check (`openspec context`) after editing config.
+
+## Day 13 — PRD, backlog & updating the old plans
+- `docs/prd.md` gives the MVP 12 requirement ids (PRD-00 … PRD-11) and non-goals; `docs/backlog.md` is the order of work, one row = one OpenSpec change = one day.
+- "Our day" (this repo) and "TASK-PLAN day" (the detailed plan) are different numbers after Day 11; one change covers about 2–3 TASK-PLAN days.
+- TypeScript from the start, Phase 6 removed. Removing it left `v0.2.0` references in Phase 7: after deleting something, search for everything that pointed at it.

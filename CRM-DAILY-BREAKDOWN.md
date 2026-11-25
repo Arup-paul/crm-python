@@ -1,5 +1,9 @@
 # CRM Project — Daily Breakdown (Part A + Part B)
 
+> **Historical source (note added 2026-11-25).** This file is kept for background and is no longer the plan to follow.
+> Execution order: [docs/backlog.md](docs/backlog.md). Day-by-day detail: [CRM-TASK-PLAN.md](CRM-TASK-PLAN.md). Product scope: [docs/prd.md](docs/prd.md).
+> Work is spec-driven with OpenSpec (see [CLAUDE.md](CLAUDE.md)), and the frontend uses TypeScript from the start.
+
 **Source:** [CRM-PROJECT-ROADMAP.md](CRM-PROJECT-ROADMAP.md) — this file only expands Part A (A1–A6) and Part B (B1–B6) into day-by-day tasks. Everything else (Architecture Plan, Full Feature Set #1–24, sequencing) is unchanged — go back to the source file for that.
 
 **How to use this:** Each week below assumes ~5 working days. Treat day boundaries as a guide, not a hard wall — if Day 2's task bleeds into Day 3, that's fine; don't start a new week until the prior week's mini-project/deliverable is actually done and reviewed (per the roadmap's working agreement).

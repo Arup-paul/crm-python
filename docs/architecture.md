@@ -3,6 +3,8 @@
 The rules every backend app follows. When you're unsure where a piece of code belongs, check here first.
 The *why* behind a rule matters more than the rule. If a new case doesn't fit, write an ADR.
 
+> "Day N" in this file means a day in [CRM-TASK-PLAN.md](../CRM-TASK-PLAN.md), not a working day in this repo; the working days are in [backlog.md](backlog.md).
+
 ## Apps
 
 | App | Owns |

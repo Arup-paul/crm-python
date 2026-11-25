@@ -1,5 +1,9 @@
 # CRM Project — Django/DRF + React/TypeScript Roadmap
 
+> **Historical source (note added 2026-11-25).** This file is kept for background and is no longer the plan to follow.
+> Execution order: [docs/backlog.md](docs/backlog.md). Day-by-day detail: [CRM-TASK-PLAN.md](CRM-TASK-PLAN.md). Product scope: [docs/prd.md](docs/prd.md).
+> Work is spec-driven with OpenSpec (see [CLAUDE.md](CLAUDE.md)), and the frontend uses TypeScript from the start.
+
 **Follows:** [ROADMAP.md](ROADMAP.md) (6-month Python/Django/DRF core track). Start this after that roadmap's Month 6 capstone, or use this project itself as the Month 6 capstone if you want to skip the generic "orders" capstone and build the real product instead.
 
 **Audience:** 5 yrs software industry experience, ERP/data-heavy background, comfortable with React, new to TypeScript.
