@@ -1,0 +1,60 @@
+schema: spec-driven
+
+# Project context: constraints an agent can't guess from the code alone.
+# The full rules live in the files linked below; read them before proposing.
+context: |
+  Product: a sales CRM for small teams (companies, contacts, deals, pipeline,
+  activities, tasks, reports, rule-based lead score). Built as a learning project:
+  the developer is learning Django, so every design names the Django concept used.
+
+  Stack: Django 5.2 + DRF 3.18, PostgreSQL 17, Redis 7 (DB 0 = Celery later, DB 1 = cache),
+  SimpleJWT (access token in the body, refresh token in an HttpOnly cookie), pytest + pytest-django.
+  Frontend: React + TypeScript (strict, from the start) with Vite, Tailwind + shadcn/ui, TanStack Query,
+  Zustand, React Router, react-hook-form + zod. Everything runs in Docker Compose (services `web`, later `frontend`).
+  Goal of the developer: become an expert in Python, Django, DRF and React + TypeScript.
+
+  Must-read before designing:
+  - CLAUDE.md                  (rules for the agent, commands)
+  - docs/architecture.md       (layers: model → QuerySet → service → serializer → view)
+  - docs/domain.md             (entities, fields, relationships)
+  - docs/decisions/*.md        (ADRs 001–005: custom fields JSON, tags M2M, soft delete,
+                                activity FKs, API conventions + error shape)
+  - docs/prd.md                (product scope; every change must name the PRD item it serves)
+  - docs/backlog.md            (execution order; maps each change to CRM-TASK-PLAN.md days)
+
+  Hard constraints:
+  - Every write goes through a function in <app>/services.py; views never write directly.
+  - Every user-visible list starts with Model.objects.visible_to(user).
+  - Domain models inherit core base models (SoftDeleteModel, AuditModel). No hard deletes.
+  - No Django signals for our own business logic.
+  - No new dependency without a new ADR in docs/decisions/.
+  - No Celery or ML before the backlog item that introduces them.
+
+rules:
+  proposal:
+    - Name the PRD item (or roadmap item) this change serves
+    - Always include an explicit "Out of scope" list
+    - Keep one change small enough to build, test and review in one day
+  design:
+    - "Include a 'Concepts' section: the Python / Django / DRF / React / TypeScript concepts used (e.g. QuerySet method, transaction.atomic, serializer validation, useQuery, discriminated union), why each is the idiomatic choice, and the shortcut it replaces"
+    - Show the data model change (fields, constraints, indexes) and the migration impact
+    - Cover permissions (who can see/change what) and the error cases
+  specs:
+    - Every requirement has at least one success scenario and one failure scenario (bad input, no permission, not found)
+    - Write scenarios in terms of HTTP behaviour (status code, response shape) where an API is involved
+  tasks:
+    - "Backend order: model → migration → QuerySet → service → serializer → view/urls → tests"
+    - "Frontend order: TS types for the API → API function + query/mutation hook → components → page/route → tests"
+    - Each task is small (under ~1 hour) and names the file it touches
+    - "End with the gates: quality gate (pytest, ruff, mypy, makemigrations --check; tsc, eslint, vitest, browser check for UI), expert gate (django-drf-expert / react-ts-expert + security-auditor), openspec verify, archive, learn (day note + skills-map)"
+
+operations:
+  apply:
+    guidance:
+      - Run commands inside Docker (docker compose exec web ...), never on the host Python
+      - Before writing each file, explain its blocks and the Django concept behind them in plain words
+      - Write at least one test per spec scenario; report the pytest summary line
+  archive:
+    guidance:
+      - Before archiving, confirm all tasks are checked and pytest passes
+      - Add a short user-facing entry to CHANGELOG.md

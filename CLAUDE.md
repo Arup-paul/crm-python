@@ -1,0 +1,85 @@
+# CRM (Django) — rules for the agent
+
+A sales CRM for small teams, built **spec-driven** with OpenSpec. The developer is learning
+Django: the agent builds, the developer directs and reviews. Understanding matters as much as working code.
+
+## Commands (always inside Docker, never the host Python)
+
+| What | Command |
+|------|---------|
+| Start the stack | `docker compose up -d` |
+| Tests | `docker compose exec web pytest` |
+| Migrations missing? | `docker compose exec web python manage.py makemigrations --check --dry-run` |
+| Make / apply migrations | `docker compose exec web python manage.py makemigrations <app>` / `migrate` |
+| Django checks | `docker compose exec web python manage.py check` |
+| Shell | `docker compose exec web python manage.py shell` |
+| OpenSpec (Node 20) | `source ~/.nvm/nvm.sh && nvm use >/dev/null && openspec <cmd>` |
+
+`.env` changes need `docker compose up -d` (not `restart`).
+
+## Workflow: every feature is an OpenSpec change
+
+```
+explore → propose → ① SPEC GATE → apply → ② QUALITY GATE → ③ EXPERT GATE → verify → archive → ④ LEARN → commit
+```
+
+The next change to build is the first open row in `docs/backlog.md`.
+
+1. **Propose** (`/openspec-propose`): `openspec/changes/<id>/` with proposal, design, specs (deltas), tasks.
+2. **① Spec gate**: `openspec validate <id> --strict` → `spec-reviewer` agent → fix → **stop**: the developer
+   reads the spec. Ask 2–3 optional "why" questions; never block on the answers.
+3. **Apply** (`/openspec-apply-change`): one task at a time, tick it in `tasks.md`. Explain each file's blocks
+   (and the Django/React/Python concept behind them) before writing it.
+4. **② Quality gate**: backend `pytest`, `ruff`, `mypy`, `makemigrations --check`; frontend `tsc --noEmit`,
+   `eslint`, `vitest`; UI changes are checked in a real browser (Playwright MCP: 375 and 1280 px, keyboard,
+   loading/empty/error/success). (Tools not set up yet are skipped until their backlog item.)
+5. **③ Expert gate**: in parallel on the diff: `django-drf-expert` (backend diff) and/or `react-ts-expert`
+   (frontend diff), plus `security-auditor`; docs/spec-only changes skip this gate. Give them the diff and spec, not your own conclusions. Fix real findings; show the
+   developer the findings and what was fixed.
+6. **Verify, then archive**: `/openspec-verify-change` checks the code against the change's spec (skipped
+   until the harness day enables it); then `/openspec-archive-change` merges the deltas into
+   `openspec/specs/`. Add a `CHANGELOG.md` entry.
+7. **④ Learn**: write `docs/learn/day-NN-<topic>.md` (with "Expert lens" and "Python inside
+   Django" sections), updates `docs/learn/skills-map.md`, `docs/learn/README.md`, `docs/learning-log.md`.
+8. **Commit only when the developer says so**: `day N: <topic>`, one commit per day.
+
+One change = one day = one commit. Too big for a day → split it.
+The goal is the developer becoming an expert in Python, Django, DRF and React + TypeScript: always show
+the idiomatic way, the shortcut, and why.
+
+## DO
+
+- Follow `docs/architecture.md`: model → QuerySet (reads) → `services.py` (every write) → serializer → view.
+- Start every user-visible list with `Model.objects.visible_to(user)`.
+- Domain models inherit `core` base models (`SoftDeleteModel`, `AuditModel`); archive, never delete.
+- Follow the ADRs in `docs/decisions/` (custom fields, tags, soft delete, activity FKs, API conventions).
+- Write at least one test per spec scenario; use the fixtures in `backend/conftest.py`.
+- Serializers list fields explicitly; `owner` / `created_by` / `updated_by` are read-only.
+- Python: type hints on services, QuerySet methods and helpers.
+- Frontend: React + **TypeScript strict** from the start (no `any`, typed API responses). Server data lives
+  in TanStack Query, shareable state in the URL, global UI state in Zustand (see "State rules" in
+  `CRM-TASK-PLAN.md`).
+- Before writing a file, explain its blocks and the Django concept behind each, in plain words.
+
+## DON'T
+
+- **No feature code without an approved OpenSpec change.** If asked to "just add" a feature, propose first.
+- No new dependency without a new ADR.
+- Never read, print or edit `.env` (use `.env.example` for variable names).
+- No Django signals for our own business logic; no `fields = "__all__"`.
+- No Celery and no ML before the backlog item that introduces them.
+- Never hand-edit files in `openspec/specs/` — they change only by archiving a change.
+- Never commit or push unless the developer explicitly says so; never bundle a commit with new work.
+
+## Where things are
+
+| Path | What |
+|------|------|
+| `backend/` | Django project (`config/`, apps: `core`, `accounts`; more per backlog) |
+| `openspec/specs/` | What the system does now (source of truth) |
+| `openspec/changes/` | Proposed / in-progress work |
+| `docs/architecture.md`, `docs/domain.md`, `docs/decisions/` | Design rules, entities, ADRs |
+| `docs/prd.md` | Product scope; every change names its PRD item |
+| `docs/backlog.md` | Execution order: OpenSpec changes, mapped to `CRM-TASK-PLAN.md` days |
+| `CRM-TASK-PLAN.md` | Detailed day-by-day reference (large: read only the section you need) |
+| `docs/learn/` | Day notes and `skills-map.md` for the developer |
