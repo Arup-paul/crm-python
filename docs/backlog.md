@@ -31,7 +31,7 @@ These are docs and tooling, so most are not OpenSpec changes (OpenSpec specs des
 | 14 | Harness: 5 review agents (`.claude/agents/`), `.mcp.json` (Context7, Playwright; Node 20 path), `.claude/settings.json`, `docs/learn/skills-map.md`, OpenSpec standalone binary, `openspec config profile` to enable `verify`, `new`, `continue` | PRD-00 | Claude Code agents and MCP | ✅ |
 | 15 | Baseline specs for what already exists: `auth`, `api-errors`, `health`, `rate-limiting` (checked by the spec-reviewer against the code and tests) | PRD-00, PRD-01 | OpenSpec format: requirements and WHEN/THEN scenarios, on code you already know | ✅ |
 | 16 | **`add-quality-gates`**: ruff, mypy (django-stubs 5.2, drf-stubs 3.16), type hints for the existing code, `requirements-dev.txt`, ADR 006. Split at the spec gate (was 22 tasks) | PRD-00 | Py: type hints, generics, `TYPE_CHECKING`; linting vs formatting || ✅ |
-| 17 | **`add-ci-workflow`**: GitHub Actions `backend` job (Postgres + Redis services, the 7 checks from Day 16), the Claude Code `ruff format` hook. The first change through all four gates *and* CI | PRD-00 | CI basics: jobs, steps, service containers, least-privilege token. Claude Code hooks | ⬜ |
+| 17 | **`add-ci-workflow`**: GitHub Actions `backend` job (Postgres + Redis services, the 7 checks from Day 16), the Claude Code `ruff format` hook. The first change through all four gates *and* CI | PRD-00 | CI basics: jobs, steps, service containers, least-privilege token. Claude Code hooks || ✅ |
 
 ## Phase 2: Frontend foundation
 

@@ -78,3 +78,8 @@
 - `backend/pyproject.toml` configures ruff (lint + format) and mypy with django-stubs 5.2 / drf-stubs 3.16 (the stubs follow Django's version). 29 mypy errors → 0; every app function is typed. `CLAUDE.md` lists the 7-check backend gate.
 - Typing exposed hidden assumptions: an `isinstance` narrowing in the exception handler, Liskov on `get_by_natural_key`, a wrong hint inside SimpleJWT. A ruff rule (DJ012) would have broken the default manager: ignore it with the code and the reason.
 - Split at the spec gate (22 tasks): CI and the format hook are Day 17. Test tools moved to `requirements-dev.txt`; the Dockerfile defaults to runtime only.
+
+## Day 17 — CI workflow & the format hook
+- `.github/workflows/ci.yml` runs the 7-check gate on every push and PR into `main`: fresh Postgres/Redis services on `localhost`, throwaway env, `contents: read`, actions pinned to SHAs, `persist-credentials: false`. First real run: the day-end push.
+- A `PostToolUse` hook runs `ruff format` on every backend `.py` I edit; it always exits 0 and reports failures via `additionalContext` (stderr of an exit-0 hook is shown to nobody). Loads at the next session start.
+- Security lesson: `*` in an allow rule allows any argument (`ruff check /proc/self/environ` would print `.env`; `pytest --basetemp=/app` deletes `backend/`). The allow list is now exact commands + 5 deny rules.

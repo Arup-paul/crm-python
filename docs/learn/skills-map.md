@@ -96,7 +96,8 @@ Levels only go up with evidence. An honest "seen" is more useful than a generous
 | Rate limiting login | explained | [Day 11](day-11-cache-throttling.md) | — |
 | User enumeration (same error for every failed login) | explained | [Day 15](day-15-baseline-specs.md) | — |
 | OWASP API Top 10 (IDOR, mass assignment, …) | seen | [Day 14](day-14-agents-mcp.md) (`security-auditor` checklist) | Days 26, 31 |
-| Supply chain: pinned versions | seen | [Day 14](day-14-agents-mcp.md) | Day 17 (actions pinned to SHAs) |
+| Prompt injection through tool output; least privilege for agents and CI tokens | explained | [Day 17](day-17-ci-workflow.md) | Slice 1 review |
+| Supply chain: pinned versions, actions pinned to SHAs | explained | [Day 14](day-14-agents-mcp.md), [Day 17](day-17-ci-workflow.md) | Slice review (Dependabot later) |
 
 ## Docker and infra
 
@@ -107,7 +108,7 @@ Levels only go up with evidence. An honest "seen" is more useful than a generous
 | `build` / `up -d` / `restart`: which one when | explained | [Days 7, 11](day-07-drf-health-errors.md) | — |
 | Redis DBs (0 = Celery, 1 = cache) | explained | [Day 11](day-11-cache-throttling.md) | Slice 4 |
 | Build args, dev vs runtime requirements (`requirements-dev.txt`) | explained | [Day 16](day-16-quality-gates.md) | Phase 5 (production image) |
-| CI (GitHub Actions) | — | — | Day 17 |
+| CI (GitHub Actions): jobs, steps, service containers, `permissions`, pinning by SHA | explained | [Day 17](day-17-ci-workflow.md) (first real run: the Day 17 push) | Day 18 (frontend job) |
 
 ## Workflow and tooling
 
@@ -120,9 +121,10 @@ Levels only go up with evidence. An honest "seen" is more useful than a generous
 | PRD, non-goals, backlog, rolling-wave planning | explained | [Day 13](day-13-prd-backlog.md) | Day 22 (re-estimate) |
 | Claude Code subagents (review agents) | explained | [Day 14](day-14-agents-mcp.md), [Day 15](day-15-baseline-specs.md), [Day 16](day-16-quality-gates.md) (spec + expert gates) | Day 17 |
 | MCP servers (Context7, Playwright) | explained | [Day 14](day-14-agents-mcp.md) | Day 19 |
-| Claude Code permissions (`allow` / `ask` / `deny`) | explained | [Day 14](day-14-agents-mcp.md) | Day 17 (hooks) |
+| Claude Code permissions (`allow` / `ask` / `deny`); why a `*` in an allow rule gives power away | explained | [Day 14](day-14-agents-mcp.md), [Day 17](day-17-ci-workflow.md) (exact-command allow list) | — |
+| Claude Code hooks (`PostToolUse`, `additionalContext`, hooks load at session start) | explained | [Day 17](day-17-ci-workflow.md) | — |
 | Writing an OpenSpec proposal yourself | — | — | Day 30 |
-| ruff (lint + format), mypy + django-stubs plugin, `# type: ignore[code]` | explained | [Day 16](day-16-quality-gates.md) | Day 17 (in CI) |
+| ruff (lint + format), mypy + django-stubs plugin, `# type: ignore[code]` | explained | [Day 16](day-16-quality-gates.md) | — (runs in CI since [Day 17](day-17-ci-workflow.md)) |
 
 ## React
 

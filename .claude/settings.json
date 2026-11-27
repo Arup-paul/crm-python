@@ -4,17 +4,29 @@
     "allow": [
       "Bash(docker compose ps:*)",
       "Bash(docker compose logs:*)",
-      "Bash(docker compose exec web pytest:*)",
-      "Bash(docker compose exec web python manage.py check:*)",
-      "Bash(docker compose exec web python manage.py makemigrations --check:*)",
-      "Bash(docker compose exec web python manage.py showmigrations:*)",
       "Bash(openspec:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
       "Bash(git show:*)",
       "mcp__context7",
-      "mcp__playwright"
+      "mcp__playwright",
+      "Bash(docker compose run --rm --no-deps -T web ruff check .)",
+      "Bash(docker compose run --rm --no-deps -T web ruff format --check .)",
+      "Bash(docker compose run --rm --no-deps -T web ruff format .)",
+      "Bash(docker compose run --rm --no-deps -T web mypy .)",
+      "Bash(docker compose run --rm --no-deps -T web python manage.py check)",
+      "Bash(docker compose run --rm --no-deps -T web python manage.py makemigrations --check --dry-run)",
+      "Bash(docker compose run --rm --no-deps -T web pytest)",
+      "Bash(docker compose run --rm --no-deps -T -e DJANGO_DEBUG=False web pytest)",
+      "Bash(docker compose exec web ruff check .)",
+      "Bash(docker compose exec web ruff format --check .)",
+      "Bash(docker compose exec web ruff format .)",
+      "Bash(docker compose exec web mypy .)",
+      "Bash(docker compose exec web python manage.py check)",
+      "Bash(docker compose exec web python manage.py makemigrations --check --dry-run)",
+      "Bash(docker compose exec web pytest)",
+      "Bash(docker compose exec web python manage.py showmigrations)"
     ],
     "ask": [
       "Bash(git commit:*)",
@@ -31,7 +43,26 @@
       "Bash(cat ./.env)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
-      "Bash(git reset --hard:*)"
+      "Bash(git reset --hard:*)",
+      "Bash(*/proc/*environ*)",
+      "Bash(*--basetemp*)",
+      "Bash(*--junit-xml*)",
+      "Bash(*--output-file*)",
+      "Bash(*--unsafe-fixes*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/ruff-format.sh",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }

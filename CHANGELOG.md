@@ -3,6 +3,21 @@
 Changes that went through the OpenSpec pipeline, newest first. One entry per change (one day).
 Days 1–14 came before this file; see [docs/learning-log.md](docs/learning-log.md).
 
+## Day 17 — `add-ci-workflow` (2026-11-28)
+
+### Added
+- GitHub Actions CI (`.github/workflows/ci.yml`): the 7 backend checks on every push and every PR into `main`, against
+  fresh PostgreSQL 17 and Redis 7, with throwaway settings, a read-only token and SHA-pinned actions. Specs
+  `continuous-integration` and `agent-guardrails`.
+- A Claude Code `PostToolUse` hook that runs `ruff format` on each edited backend Python file (never blocks).
+
+### Changed
+- `.claude/settings.json`: the allow list holds only exact gate commands (no wildcards), and deny rules block
+  `/proc/*/environ`, `--basetemp`, `--junit-xml`, `--output-file` and `--unsafe-fixes`.
+
+### Not yet confirmed
+- CI's first real run is the day-end push to `main`; "A pull request is checked" is confirmed on the first real PR.
+
 ## Day 16 — `add-quality-gates` (2026-11-28)
 
 ### Added
