@@ -14,3 +14,6 @@ node_modules/
 
 # Claude Code: personal settings stay on this machine (.claude/settings.json is shared)
 .claude/settings.local.json
+
+# IDE settings (personal)
+.idea/

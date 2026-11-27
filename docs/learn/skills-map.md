@@ -27,6 +27,9 @@ Levels only go up with evidence. An honest "seen" is more useful than a generous
 | Type hints | — | — | Day 16 (mypy) |
 | Generators / lazy evaluation | — | — | Day 24 (QuerySets are lazy) |
 | Keyword-only args (`def f(*, user)`) | seen | [architecture.md](../architecture.md) | Day 25 (services) |
+| Closures (inner function remembers outer variables) | explained | [Day 15](day-15-baseline-specs.md) (`_raise(error)` in `test_health.py`) | — |
+| Module globals: names looked up at call time (why `monkeypatch` on `core.views.connection` works) | explained | [Day 15](day-15-baseline-specs.md) | — |
+| Dunder methods (`__getitem__` behind `token["exp"]`) | seen | [Day 15](day-15-baseline-specs.md) | Day 24 (model `__str__`) |
 
 ## Django
 
@@ -70,7 +73,11 @@ Levels only go up with evidence. An honest "seen" is more useful than a generous
 | pytest + pytest-django, `--reuse-db`, rollback per test | explained | [Day 10](day-10-tests.md) | — |
 | Fixtures and factory fixtures (`make_user`) | explained | [Day 10](day-10-tests.md) | — |
 | Test isolation for state outside the DB (cache) | explained | [Day 11](day-11-cache-throttling.md) | — |
-| Testing failure cases (bad tokens) | explained | [Day 8](day-08-jwt-auth.md) | — |
+| Testing failure cases (bad tokens) | explained | [Day 8](day-08-jwt-auth.md), [Day 15](day-15-baseline-specs.md) (20 failure scenarios in `auth`) | — |
+| `@pytest.mark.parametrize` (incl. over callables, `ids=`) | explained | [Day 15](day-15-baseline-specs.md) | Day 26 |
+| `monkeypatch`, mocking at the boundary (not the unit under test) | explained | [Day 15](day-15-baseline-specs.md) | Slice 4 (Celery, email) |
+| `settings` and `caplog` fixtures; import-time settings can't be overridden | explained | [Day 15](day-15-baseline-specs.md) | Day 16 (CI env) |
+| A test must fail when its code breaks (weak-test review) | explained | [Day 15](day-15-baseline-specs.md) (expert-gate findings) | Day 16 |
 | Query-count tests (`django_assert_num_queries`) | — | — | Day 26 |
 | Vitest + Testing Library | — | — | Days 17, 23 |
 | Browser QA (Playwright MCP) | — | [Day 14](day-14-agents-mcp.md) (set up) | Day 18 |
@@ -84,6 +91,7 @@ Levels only go up with evidence. An honest "seen" is more useful than a generous
 | JWT payload is readable, signature protects it | explained | [Day 8](day-08-jwt-auth.md) | — |
 | `HttpOnly` / `SameSite` / `path` cookies vs XSS | explained | [Day 9](day-09-browser-auth.md) | Day 21 |
 | Rate limiting login | explained | [Day 11](day-11-cache-throttling.md) | — |
+| User enumeration (same error for every failed login) | explained | [Day 15](day-15-baseline-specs.md) | — |
 | OWASP API Top 10 (IDOR, mass assignment, …) | seen | [Day 14](day-14-agents-mcp.md) (`security-auditor` checklist) | Days 25, 30 |
 | Supply chain: pinned versions | seen | [Day 14](day-14-agents-mcp.md) | Day 16 (CI) |
 
@@ -102,7 +110,9 @@ Levels only go up with evidence. An honest "seen" is more useful than a generous
 | Topic | Level | Where | Next |
 |---|---|---|---|
 | ADRs | explained | [Day 4](day-04-adrs.md) | Day 16 (ADR 006) |
-| Spec-driven development, OpenSpec changes and specs | explained | [Day 12](day-12-openspec-setup.md) | Day 15 (writing requirements) |
+| Spec-driven development, OpenSpec changes and specs | explained | [Day 12](day-12-openspec-setup.md), [Day 15](day-15-baseline-specs.md) | Day 16 (first full feature change) |
+| Writing requirements and WHEN/THEN scenarios; baseline specs, Known gaps | explained | [Day 15](day-15-baseline-specs.md) | Day 29 (you write one) |
+| Verify and archive a change (deltas → `openspec/specs/`) | explained | [Day 15](day-15-baseline-specs.md) | Day 16 |
 | PRD, non-goals, backlog, rolling-wave planning | explained | [Day 13](day-13-prd-backlog.md) | Day 21 (re-estimate) |
 | Claude Code subagents (review agents) | explained | [Day 14](day-14-agents-mcp.md) | Day 16 (first full gate run) |
 | MCP servers (Context7, Playwright) | explained | [Day 14](day-14-agents-mcp.md) | Day 18 |

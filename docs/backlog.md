@@ -28,8 +28,8 @@ These are docs and tooling, so most are not OpenSpec changes (OpenSpec specs des
 |---|---|---|---|---|
 | 12 | OpenSpec init, `openspec/config.yaml`, `CLAUDE.md` | PRD-00 | Spec-driven workflow, agent rules | ✅ |
 | 13 | `docs/research/competitors.md`, `docs/prd.md`, this backlog, plan documents updated | PRD-00 | Product thinking, scope and non-goals | ✅ |
-| 14 | Harness: 5 review agents (`.claude/agents/`), `.mcp.json` (Context7, Playwright; Node 20 path), `.claude/settings.json`, `docs/learn/skills-map.md`, OpenSpec standalone binary, `openspec config profile` to enable `verify`, `new`, `continue` | PRD-00 | Claude Code agents and MCP | 🔨 |
-| 15 | Baseline specs for what already exists: `auth`, `api-errors`, `health`, `rate-limiting` (checked by the spec-reviewer against the code and tests) | PRD-00, PRD-01 | OpenSpec format: requirements and WHEN/THEN scenarios, on code you already know | ⬜ |
+| 14 | Harness: 5 review agents (`.claude/agents/`), `.mcp.json` (Context7, Playwright; Node 20 path), `.claude/settings.json`, `docs/learn/skills-map.md`, OpenSpec standalone binary, `openspec config profile` to enable `verify`, `new`, `continue` | PRD-00 | Claude Code agents and MCP | ✅ |
+| 15 | Baseline specs for what already exists: `auth`, `api-errors`, `health`, `rate-limiting` (checked by the spec-reviewer against the code and tests) | PRD-00, PRD-01 | OpenSpec format: requirements and WHEN/THEN scenarios, on code you already know | ✅ |
 | 16 | **`add-quality-gates`**: ruff, mypy (django-stubs, drf-stubs), ADR 006, GitHub Actions CI, a ruff format hook. The first change through all four gates | PRD-00 | Py: type hints, static typing. CI basics | ⬜ |
 
 ## Phase 2: Frontend foundation
