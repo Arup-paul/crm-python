@@ -11,6 +11,13 @@ LOGIN_URL = "/api/v1/auth/login/"
 ME_URL = "/api/v1/auth/me/"
 
 
+def handle(exc):
+    """Call the handler directly for an error it must turn into a response (never None here)."""
+    response = api_exception_handler(exc, {})
+    assert response is not None
+    return response
+
+
 # --- through HTTP ---
 
 
@@ -87,7 +94,7 @@ def test_validation_error_lists_the_fields(api_client):
     ids=["django", "drf"],  # DRF's version arrives as a list: this is the case the handler's wrap exists for
 )
 def test_validation_error_without_a_field_goes_to_non_field_errors(exc):
-    response = api_exception_handler(exc, {})
+    response = handle(exc)
 
     assert response.status_code == 400
     assert response.data["error"]["code"] == "validation_error"
@@ -95,7 +102,7 @@ def test_validation_error_without_a_field_goes_to_non_field_errors(exc):
 
 
 def test_django_validation_error_with_a_field_keeps_the_field_name():
-    response = api_exception_handler(ValidationError({"email": ["Not valid."]}), {})
+    response = handle(ValidationError({"email": ["Not valid."]}))
 
     assert response.status_code == 400
     assert response.data["error"]["code"] == "validation_error"
@@ -106,14 +113,14 @@ def test_django_validation_error_with_a_field_keeps_the_field_name():
 
 
 def test_http404_becomes_not_found():
-    response = api_exception_handler(Http404(), {})
+    response = handle(Http404())
 
     assert response.status_code == 404
     assert response.data["error"]["code"] == "not_found"
 
 
 def test_permission_denied_becomes_403():
-    response = api_exception_handler(PermissionDenied(), {})
+    response = handle(PermissionDenied())
 
     assert response.status_code == 403
     assert response.data["error"]["code"] == "permission_denied"
@@ -122,7 +129,7 @@ def test_permission_denied_becomes_403():
 def test_unexpected_error_is_a_generic_500(settings, caplog):
     settings.DEBUG = False  # production mode, for this test only
 
-    response = api_exception_handler(ValueError("secret detail"), {})
+    response = handle(ValueError("secret detail"))
 
     assert response.status_code == 500
     assert response.data == {"error": {"code": "server_error", "message": "Something went wrong."}}

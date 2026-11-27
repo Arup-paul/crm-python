@@ -9,13 +9,22 @@ Django: the agent builds, the developer directs and reviews. Understanding matte
 |------|---------|
 | Start the stack | `docker compose up -d` |
 | Tests | `docker compose exec web pytest` |
+| Tests with the production setting | `docker compose run --rm --no-deps -T -e DJANGO_DEBUG=False web pytest` |
+| Lint / fix | `docker compose exec web ruff check .` / `ruff check --fix .` |
+| Format / check | `docker compose exec web ruff format .` / `ruff format --check .` |
+| Types | `docker compose exec web mypy .` |
 | Migrations missing? | `docker compose exec web python manage.py makemigrations --check --dry-run` |
 | Make / apply migrations | `docker compose exec web python manage.py makemigrations <app>` / `migrate` |
 | Django checks | `docker compose exec web python manage.py check` |
 | Shell | `docker compose exec web python manage.py shell` |
 | OpenSpec (standalone binary in `~/.local/bin`, no Node needed) | `openspec <cmd>` |
 
-`.env` changes need `docker compose up -d` (not `restart`).
+`.env` changes need `docker compose up -d` (not `restart`). Requirements changes need `docker compose build web`.
+If `web` can't start (port 8000 taken), use `docker compose run --rm --no-deps -T web <cmd>` after
+`docker compose up -d db redis`.
+
+**Backend gate = these 7, in this order** (CI runs the same list from Day 17): `ruff check .` → `ruff format --check .`
+→ `mypy .` → `manage.py check` → `makemigrations --check --dry-run` → `pytest` → `pytest` with `DJANGO_DEBUG=False`.
 
 ## Workflow: every feature is an OpenSpec change
 
@@ -32,7 +41,7 @@ The next change to build is the first open row in `docs/backlog.md`.
    (and the Django/React/Python concept behind them) before writing it.
 4. **② Quality gate**: backend `pytest`, `ruff`, `mypy`, `makemigrations --check`; frontend `tsc --noEmit`,
    `eslint`, `vitest`; UI changes are checked in a real browser (Playwright MCP: 375 and 1280 px, keyboard,
-   loading/empty/error/success). (Tools not set up yet are skipped until their backlog item.)
+   loading/empty/error/success). (Frontend tools not set up yet are skipped until their backlog item.)
 5. **③ Expert gate**: in parallel on the diff: `django-drf-expert` (backend diff) and/or `react-ts-expert`
    (frontend diff), plus `security-auditor`; docs/spec-only changes skip this gate. Give them the diff and spec, not your own conclusions. Fix real findings; show the
    developer the findings and what was fixed.

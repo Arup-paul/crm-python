@@ -1,10 +1,14 @@
 # Secrets: never commit the real .env (only .env.example)
 .env
+.env.*
+!.env.example
 
 # Python
 __pycache__/
 *.pyc
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
 # User uploads
 media/

@@ -1,0 +1,13 @@
+# Development and CI only: tests and quality tools. Production installs requirements.txt (ADR 006).
+-r requirements.txt
+
+pytest>=9.1,<9.2
+pytest-django>=4.14,<4.15
+
+# New ruff minors add rules and change the format: upgrade on purpose
+ruff>=0.17,<0.18
+
+# The stubs follow Django's version (5.2.x = Django 5.2); their extras choose a compatible mypy
+django-stubs[compatible-mypy]>=5.2,<5.3
+django-stubs-ext>=5.2,<5.3   # pulled in by django-stubs; pinned to the same series (it resolved to 6.x unpinned)
+djangorestframework-stubs[compatible-mypy]>=3.16,<3.17

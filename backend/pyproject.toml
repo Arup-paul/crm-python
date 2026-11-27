@@ -1,0 +1,40 @@
+# Config for the backend's quality tools (ADR 006). Run them inside the container: see CLAUDE.md.
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"           # same Python as the Dockerfile
+extend-exclude = ["**/migrations/**"]
+force-exclude = true               # skip migrations even when a file is named on the command line
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle: style errors and warnings
+    "F",       # pyflakes: unused imports and variables, undefined names
+    "I",       # import order
+    "UP",      # pyupgrade: modern syntax for Python 3.12
+    "B",       # bugbear: likely bugs (mutable defaults, ...)
+    "C4",      # cleaner comprehensions
+    "SIM",     # simpler code
+    "DJ",      # Django: null=True on text fields, model __str__, ModelForm __all__
+]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+disallow_untyped_defs = true       # every application function must be annotated
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+strict_equality = true
+enable_error_code = ["ignore-without-code"]   # a bare "# type: ignore" is an error: always name the code
+
+[[tool.mypy.overrides]]            # tests: type-checked, but no annotations required
+module = ["*.tests.*", "conftest"]
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = ["*.migrations.*"]
+ignore_errors = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings"

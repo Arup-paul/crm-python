@@ -1,6 +1,11 @@
+from typing import TYPE_CHECKING
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+
+if TYPE_CHECKING:  # seen by mypy only: accounts imports core, so a runtime import would be a cycle
+    from accounts.models import User
 
 
 class TimeStampedModel(models.Model):
@@ -35,10 +40,10 @@ class AuditModel(models.Model):
         abstract = True
 
 
-class ActiveManager(models.Manager):
-    """Default manager for soft-delete models: hides archived rows."""
+class ActiveManager[M: models.Model](models.Manager[M]):
+    """Default manager for soft-delete models: hides archived rows. `M` is the model it manages."""
 
-    def get_queryset(self):
+    def get_queryset(self) -> models.QuerySet[M]:
         return super().get_queryset().filter(is_active=True)
 
 
@@ -56,12 +61,12 @@ class SoftDeleteModel(TimeStampedModel):
     )
 
     objects = ActiveManager()  # declared first, so it's the default manager
-    all_objects = models.Manager()
+    all_objects = models.Manager()  # noqa: DJ012 - a manager, not a field; it must stay second (first = default)
 
     class Meta:
         abstract = True
 
-    def archive(self, user=None):
+    def archive(self, user: "User | None" = None) -> None:
         if not self.is_active:
             return  # already archived: keep the original date and person
         self.is_active = False
@@ -69,7 +74,7 @@ class SoftDeleteModel(TimeStampedModel):
         self.archived_by = user
         self.save(update_fields=["is_active", "archived_at", "archived_by", "updated_at"])
 
-    def restore(self):
+    def restore(self) -> None:
         if self.is_active:
             return
         self.is_active = True

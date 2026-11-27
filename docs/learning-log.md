@@ -73,3 +73,8 @@
 - `openspec/specs/` now holds `auth`, `api-errors`, `health`, `rate-limiting`: 11 requirements and 49 WHEN/THEN scenarios describing what Days 5–11 built. Known bugs are listed as 14 "Known gaps" in the design, not written as requirements.
 - Every scenario has a test: 11 → 55 tests, no production code changed. Techniques: `parametrize`, `monkeypatch`, the `settings` and `caplog` fixtures, putting a token back into the test client's cookie jar.
 - The expert gate's main lesson: a test is worth something only if it fails when its code breaks. Mock at the boundary (`redis.Redis.ping`), not the function under test.
+
+## Day 16 — Quality gates: ruff, mypy & type hints
+- `backend/pyproject.toml` configures ruff (lint + format) and mypy with django-stubs 5.2 / drf-stubs 3.16 (the stubs follow Django's version). 29 mypy errors → 0; every app function is typed. `CLAUDE.md` lists the 7-check backend gate.
+- Typing exposed hidden assumptions: an `isinstance` narrowing in the exception handler, Liskov on `get_by_natural_key`, a wrong hint inside SimpleJWT. A ruff rule (DJ012) would have broken the default manager: ignore it with the code and the reason.
+- Split at the spec gate (22 tasks): CI and the format hook are Day 17. Test tools moved to `requirements-dev.txt`; the Dockerfile defaults to runtime only.

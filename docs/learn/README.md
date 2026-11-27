@@ -20,6 +20,7 @@ Read a day's notes again before starting the next day — each day builds on the
 | 13 | PRD, backlog & updating the old plans | [day-13-prd-backlog.md](day-13-prd-backlog.md) |
 | 14 | Review agents, MCP servers & permissions | [day-14-agents-mcp.md](day-14-agents-mcp.md) |
 | 15 | Baseline specs for what already exists | [day-15-baseline-specs.md](day-15-baseline-specs.md) |
+| 16 | Quality gates: ruff, mypy & type hints | [day-16-quality-gates.md](day-16-quality-gates.md) |
 
 **What's next:** [backlog.md](../backlog.md) · **Skills map:** [skills-map.md](skills-map.md) · **Product scope:** [prd.md](../prd.md)
 
