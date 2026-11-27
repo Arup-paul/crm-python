@@ -82,8 +82,8 @@ Levels only go up with evidence. An honest "seen" is more useful than a generous
 | `settings` and `caplog` fixtures; import-time settings can't be overridden | explained | [Day 15](day-15-baseline-specs.md), [Day 16](day-16-quality-gates.md) (second pytest run with `DJANGO_DEBUG=False`) | — |
 | A test must fail when its code breaks (weak-test review) | explained | [Day 15](day-15-baseline-specs.md), [Day 16](day-16-quality-gates.md) (each check proven to fail) | — |
 | Query-count tests (`django_assert_num_queries`) | — | — | Day 27 |
-| Vitest + Testing Library | — | — | Days 18, 24 |
-| Browser QA (Playwright MCP) | — | [Day 14](day-14-agents-mcp.md) (set up) | Day 19 |
+| Vitest (unit tests, `vi.stubGlobal`, typed mocks) + Testing Library | explained (Vitest) | [Day 18](day-18-frontend-scaffold.md) | Day 24 (Testing Library) |
+| Browser QA (Playwright MCP): states, keyboard, widths, network, HMR | explained | [Day 18](day-18-frontend-scaffold.md) | Day 19 |
 
 ## Security
 
@@ -131,21 +131,23 @@ Levels only go up with evidence. An honest "seen" is more useful than a generous
 | Topic | Level | Where | Next |
 |---|---|---|---|
 | Components, props, `useState` (basics, from before) | seen | — | Day 18 |
-| Vite in Docker, dev proxy | — | — | Day 18 |
+| `useEffect` with cleanup + `AbortController`; StrictMode double effects; why focus is lost on unmount | explained | [Day 18](day-18-frontend-scaffold.md) | Day 23 (replaced by `useQuery`) |
+| Vite in Docker, dev proxy, HMR, `node_modules` named volume | explained | [Day 18](day-18-frontend-scaffold.md) | Day 19 |
 | Tailwind, shadcn/ui, design tokens | — | — | Day 19 |
 | React Router layout routes | — | — | Day 20 |
 | TanStack Query (server state, query keys, mutations) | — | — | Days 23, 29 |
 | URL as state | — | — | Day 28 |
 | react-hook-form + zod | — | — | Days 24, 29 |
-| The four UI states, accessibility | — | — | Days 21, 23 |
+| The four UI states, accessibility (live region, focus kept on retry, contrast) | explained | [Day 18](day-18-frontend-scaffold.md) | Days 21, 23 |
 
 ## TypeScript
 
 | Topic | Level | Where | Next |
 |---|---|---|---|
-| `strict` mode, `interface` vs `type` | — | — | Day 18 |
+| `strict` mode, `noUncheckedIndexedAccess`, `interface` vs `type`, structural typing | explained | [Day 18](day-18-frontend-scaffold.md) | Day 21 |
 | Typed Zustand store | — | — | Day 20 |
-| Unions, narrowing, `unknown` vs `any`, type guards | — | — | Day 21 |
+| Unions, narrowing, `unknown` vs `any`, type guards | explained | [Day 18](day-18-frontend-scaffold.md) (`isHealth`, `HealthResult`, `assertNever`) | Day 21 (`ApiError`) |
+| `as const` + derived types (`(typeof X)[number]`, `Record<K, V>`) | explained | [Day 18](day-18-frontend-scaffold.md) | Day 24 |
 | Generics (`DataTable<T>`), `z.infer` | — | — | Day 24 |
 | Types generated from the OpenAPI schema | — | — | Day 26 |
 

@@ -21,3 +21,6 @@ node_modules/
 
 # IDE settings (personal)
 .idea/
+
+# Playwright MCP snapshots and screenshots (browser QA output)
+.playwright-mcp/

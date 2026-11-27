@@ -83,3 +83,8 @@
 - `.github/workflows/ci.yml` runs the 7-check gate on every push and PR into `main`: fresh Postgres/Redis services on `localhost`, throwaway env, `contents: read`, actions pinned to SHAs, `persist-credentials: false`. First real run: the day-end push.
 - A `PostToolUse` hook runs `ruff format` on every backend `.py` I edit; it always exits 0 and reports failures via `additionalContext` (stderr of an exit-0 hook is shown to nobody). Loads at the next session start.
 - Security lesson: `*` in an allow rule allows any argument (`ruff check /proc/self/environ` would print `.env`; `pytest --basetemp=/app` deletes `backend/`). The allow list is now exact commands + 5 deny rules.
+
+## Day 18 — Frontend scaffold: React + TypeScript in Docker
+- Vite 8 + React 19 + TypeScript 6 (`strict`, `noUncheckedIndexedAccess`) in a `frontend` service at 127.0.0.1:5173, running as `node`, with `node_modules` in a named volume. `/api/` is proxied to `web:8000` without `changeOrigin` (it would make Django answer 400).
+- The start page: `fetchHealth()` returns a discriminated union, with a type guard built from `as const` `SERVICES`, a 5 s timeout and abort-safe effects. Four states, one `role="status"` region, and "Try again" kept mounted so focus survives a retry.
+- Frontend gate: typecheck → lint (`--max-warnings 0`) → format:check → test (10) → build. The template had switched to TS 7 + oxlint; we kept TS 6 + ESLint (typescript-eslint supports <6.1).

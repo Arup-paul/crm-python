@@ -1,0 +1,11 @@
+# Never in an image: dependencies, build output, secrets, git data
+node_modules
+dist
+.vite
+coverage
+.git
+.env
+.env.*
+*.local
+*.pem
+*.key

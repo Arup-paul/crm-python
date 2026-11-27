@@ -1,0 +1,58 @@
+/* Minimal styles until the design system (Day 19). Readable at 375 px; no fixed widths. */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* Status colours with at least 4.5:1 contrast (WCAG AA) on both the light and the dark canvas. */
+.ok {
+  color: #166534;
+}
+
+.warn {
+  color: #9a4f00;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ok {
+    color: #4ade80;
+  }
+
+  .warn {
+    color: #fbbf24;
+  }
+
+  .error {
+    color: #f87171;
+  }
+}
+
+button[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+}
+
+button:focus-visible {
+  outline: 3px solid Highlight;
+  outline-offset: 2px;
+}

@@ -37,13 +37,18 @@ These are docs and tooling, so most are not OpenSpec changes (OpenSpec specs des
 
 | Our day | Change id | PRD | TASK-PLAN days | Learning focus | Status |
 |---|---|---|---|---|---|
-| 18 | `add-frontend-scaffold` | PRD-02 | 12 | TS: `tsconfig` strict, `interface` vs `type`. Vite in Docker, dev proxy, ESLint, Vitest | ⬜ |
+| 18 | `add-frontend-scaffold` | PRD-02 | 12 | TS: `tsconfig` strict, `interface` vs `type`. Vite in Docker, dev proxy, ESLint, Vitest || ✅ |
 | 19 | `add-design-system` | PRD-02 | 13 | Tailwind, design tokens, shadcn/ui, light/dark | ⬜ |
 | 20 | `add-app-shell` | PRD-02 | 14–15 | React Router layout routes, responsive nav. TS: typed Zustand store | ⬜ |
 | 21 | `add-api-client-login` | PRD-01 | 16–17 | TS: unions, narrowing, `unknown` vs `any`, a type guard for `ApiError`. Accessible forms | ⬜ |
 | 22 | `add-session-handling` | PRD-01 | 18 | Silent refresh, retry once on 401, route guards | ⬜ |
 | 23 | `add-server-state` | PRD-02 | 19–20 | TanStack Query: server vs client state, query keys. The four UI states | ⬜ |
 | 24 | `add-datatable-forms` | PRD-02 | 21–23 | TS: generics (`DataTable<T>`), `z.infer`. DRF: a small `PATCH /auth/me/`. Vitest + Testing Library | ⬜ |
+
+**Follow-ups from Day 18** (small changes, scheduled with Day 19 or as their own short day):
+- `add-ci-frontend-job`: an `npm ci` + the five frontend scripts in CI, with `concurrency`.
+- A prettier format hook for `.ts`/`.tsx`, the same pattern as Day 17's ruff hook.
+- Bind `web` and `db` to 127.0.0.1 in `docker-compose.yml` (today they listen on every interface).
 
 After Day 22: **re-estimate.** Compare real days against this plan and update the milestones below.
 

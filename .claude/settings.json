@@ -26,14 +26,27 @@
       "Bash(docker compose exec web python manage.py check)",
       "Bash(docker compose exec web python manage.py makemigrations --check --dry-run)",
       "Bash(docker compose exec web pytest)",
-      "Bash(docker compose exec web python manage.py showmigrations)"
+      "Bash(docker compose exec web python manage.py showmigrations)",
+      "Bash(docker compose exec frontend npm run typecheck)",
+      "Bash(docker compose exec frontend npm run lint)",
+      "Bash(docker compose exec frontend npm run format:check)",
+      "Bash(docker compose exec frontend npm run test)",
+      "Bash(docker compose exec frontend npm run build)"
     ],
     "ask": [
       "Bash(git commit:*)",
       "Bash(git push:*)",
       "Edit(./openspec/specs/**)",
       "Write(./openspec/specs/**)",
-      "mcp__playwright__browser_run_code_unsafe"
+      "mcp__playwright__browser_run_code_unsafe",
+      "Edit(./frontend/package.json)",
+      "Write(./frontend/package.json)",
+      "Edit(./frontend/*.config.*)",
+      "Write(./frontend/*.config.*)",
+      "Edit(./frontend/.npmrc)",
+      "Write(./frontend/.npmrc)",
+      "Edit(./frontend/Dockerfile)",
+      "Write(./frontend/Dockerfile)"
     ],
     "deny": [
       "Read(**/.env)",
